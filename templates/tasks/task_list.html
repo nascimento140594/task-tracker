@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Todo List</h1>
+
+<a href="{% url 'task-create' %}" class="btn btn-primary mb-3">
+    Add Task
+</a>
+
+<hr>
+
+{% for task in task_list %}
+
+<div class="card mb-3">
+    <div class="card-body">
+
+        <h3>{{ task.content }}</h3>
+
+        <p>
+            Created:
+            {{ task.created_at }}
+        </p>
+
+        <p>
+            Deadline:
+            {{ task.deadline|default:"None" }}
+        </p>
+
+        <p>
+            Status:
+            {% if task.is_done %}
+                Done
+            {% else %}
+                Not Done
+            {% endif %}
+        </p>
+
+        <div class="mb-3">
+            <strong>Tags:</strong>
+
+            {% for tag in task.tags.all %}
+                <span class="badge bg-secondary">
+                    {{ tag.name }}
+                </span>
+            {% empty %}
+                No tags
+            {% endfor %}
+        </div>
+
+        <div class="mt-3">
+
+            <a
+                href="{% url 'task-update' task.id %}"
+                class="btn btn-warning"
+            >
+                Update
+            </a>
+
+            <a
+                href="{% url 'task-delete' task.id %}"
+                class="btn btn-danger"
+            >
+                Delete
+            </a>
+
+            <a
+                href="{% url 'task-toggle' task.id %}"
+                class="btn btn-success"
+            >
+                {% if task.is_done %}
+                    Undo
+                {% else %}
+                    Complete
+                {% endif %}
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+{% empty %}
+
+<div class="alert alert-info">
+    No tasks found.
+</div>
+
+{% endfor %}
+
+{% endblock %}
